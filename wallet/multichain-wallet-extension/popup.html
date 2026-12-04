@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="styles.css">
+<title>dwif.muse Wallet</title>
+</head>
+<body>
+<header>
+  <h1>dwif.muse Wallet</h1>
+  <p>Testnet-first &mdash; v0.3.6 &mdash; mainnet is an explicit opt-in</p>
+</header>
+<main>
+  <p class="warn"><b>Warning:</b> the seed used for the FLOP testnet wallet was pasted in chat once. Do NOT fund mainnet addresses from it with large real value. Use a fresh offline seed for real funds. FLOP work stays TESTNET ONLY.</p>
+  <div id="mainnet-warning" class="warn mainnet" hidden><b>MAINNET &mdash; REAL VALUE.</b> You are on a mainnet chain. Signs and sends here spend real funds. Switch back to Sepolia for testnet work.</div>
+
+  <section id="wallet-section">
+    <h2>Wallet</h2>
+    <div id="wallet-status" class="muted">Checking wallet status&hellip;</div>
+    <div id="import-form">
+      <label>Seed phrase (12, 15, 18, 21 or 24 words; typed by you, never stored in plain text)</label>
+      <textarea id="seed-input" rows="2" placeholder="word word word &hellip; (12, 15, 18, 21 or 24 words)" autocomplete="off" spellcheck="false"></textarea>
+      <label>BIP-39 passphrase (optional &mdash; the "25th word")</label>
+      <input id="passphrase-input" type="password" placeholder="Leave empty unless your wallet uses one" autocomplete="off">
+      <p class="muted">A passphrase gives a completely different wallet. If you add one by mistake or forget it, you will see a different address and the original funds will look missing. It is stored encrypted together with the seed.</p>
+      <label>Password (encrypts the seed with AES-GCM + PBKDF2)</label>
+      <input id="password-input" type="password" placeholder="Choose a strong password (8+ characters)" autocomplete="off">
+      <label>Repeat password</label>
+      <input id="password-confirm" type="password" placeholder="Repeat the password" autocomplete="off">
+      <button id="import-btn">Import wallet</button>
+      <p class="muted">The seed is encrypted in this browser only (chrome.storage.local) and is never sent anywhere. The extension holds the decrypted seed in memory only while unlocked.</p>
+    </div>
+    <div id="unlock-form" hidden>
+      <label>Password to unlock</label>
+      <input id="unlock-password" type="password" placeholder="Password" autocomplete="off">
+      <button id="unlock-btn">Unlock to sign</button>
+    </div>
+    <div class="row">
+      <button id="lock-btn" class="secondary" hidden>Lock</button>
+      <button id="forget-btn" class="danger" hidden>Forget wallet</button>
+    </div>
+    <div id="import-message"></div>
+  </section>
+
+  <section>
+    <h2>Network &mdash; Sepolia testnet by default</h2>
+    <select id="network-select"></select>
+    <div id="balance" class="muted">Balance: &mdash;</div>
+    <p class="muted">Mainnets (Ethereum 1, Base 8453, Arbitrum One 42161, Optimism 10, Polygon 137, BNB 56, Arc 5042, Robinhood 4663) are available as an explicit opt-in only — picking one asks you to confirm, and every mainnet sign / send shows a MAINNET &mdash; REAL VALUE warning in the approval window.</p>
+  </section>
+
+  <section id="custom-section" hidden>
+    <h2>Custom networks</h2>
+    <div id="custom-list"></div>
+    <p class="muted">Added by a connected site and approved by you. A custom network is always treated as <b>real value</b>: this wallet cannot know whether it is a testnet. A site can never change the RPC of a saved network &mdash; remove it here first. The RPC must allow browser (CORS) requests, otherwise adding fails and nothing is saved.</p>
+    <div id="custom-note" class="muted"></div>
+  </section>
+
+  <section id="accounts-section" hidden>
+    <h2>Account</h2>
+    <select id="account-select"></select>
+    <label>Or use any account index (0 &ndash; 2147483647)</label>
+    <div class="row">
+      <input id="account-index" type="number" min="0" max="2147483647" step="1" placeholder="index">
+      <button id="account-go" class="secondary">Use this index</button>
+    </div>
+    <p class="muted">Accounts come from the same seed (path m/44'/60'/0'/0/<i>index</i>). Switching account asks no site for anything: a site only sees the active account, and must be connected again for each account. Pending approvals are rejected when you switch.</p>
+    <div id="account-note" class="muted"></div>
+  </section>
+
+  <section>
+    <h2>dApp compatibility</h2>
+    <select id="compat-select">
+      <option value="takeover">Takeover (default) &mdash; window.ethereum</option>
+      <option value="coexist">Coexist &mdash; only if no other wallet</option>
+      <option value="eip6963">EIP-6963 only &mdash; never touch window.ethereum</option>
+    </select>
+    <p class="muted">Takeover makes MetaMask-only dApps work but overrides other installed wallets and reports <code>isMetaMask: true</code>. Coexist and EIP-6963 leave your other wallets alone; modern dApps (wagmi, RainbowKit) still list this wallet by name.</p>
+    <div id="compat-note" class="muted"></div>
+  </section>
+
+  <section>
+    <h2>Your public addresses</h2>
+    <p class="muted">Reference list. Only the EVM address is derived from the imported seed; the other chains are fixed addresses shown for convenience and are <b>not</b> checked against the seed.</p>
+    <div class="addr"><b>EVM</b><br>0xE3da2F9545d560873646E6C5CbD9f2cb9a5863D1</div>
+    <div class="addr"><b>Solana</b><br>FhUUJHuKAQ5nWuF89PmqLhQzxv2Sc9dLeFokdGuXCkbR</div>
+    <div class="addr"><b>Bitcoin (native SegWit)</b><br>bc1qu5c5r6lqpe9mfk0x9e0jna5ghwcaluwpvms9hs</div>
+    <div class="addr"><b>TRON</b><br>TWcTr3p55bRmQ2PsPRjv3MNLnfve5UZwWV</div>
+    <div class="addr"><b>SUI</b><br>0x5b596a1699bf667e5ed558b0a3af9415187ded9ac4aa64d1088c11ab0ef8e06a</div>
+    <div class="addr"><b>FLOP testnet</b><br>5Ess926iyQzgwAeWDMD9BQoGYcvArufp8BU6F7KApyh6z5jk</div>
+    <div id="connected-address" class="muted">Connected EVM address: &mdash;</div>
+  </section>
+
+  <section>
+    <h2>Connected sites</h2>
+    <div id="sites-list" class="muted">No sites connected.</div>
+    <p class="muted">A site you approve stays connected (it can read your address) until you disconnect it here. Every sign / send still asks you first.</p>
+  </section>
+
+  <section>
+    <h2>dApp bridge &mdash; recent requests</h2>
+    <div id="bridge-log" class="log">No requests yet.</div>
+    <p class="muted">Every connect / sign / send from a dApp asks you first in an approval window. Nothing is auto-approved.</p>
+  </section>
+  <p class="credit">dwif.muse Wallet v0.3.6 &mdash; built by dwif.muse</p>
+</main>
+<script src="popup.js"></script>
+</body>
+</html>

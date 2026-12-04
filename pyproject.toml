@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "airdrop-testnet-farming"
+version = "1.0.0"
+description = "Zero-cost testnet airdrop farming scripts: daily streaks, faucet claims, contract-call task suites, bridge relayer."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "ShisAngMoeBie" }]
+keywords = ["testnet", "airdrop", "farming", "faucet", "evm"]
+dependencies = [
+    "eth-account",
+    "eth-utils",
+    "argon2-cffi",
+]
+
+[project.optional-dependencies]
+substrate = ["substrate-interface", "bip-utils"]
+solc = ["py-solc-x"]
+sui = ["cryptography"]
+
+[project.urls]
+Repository = "https://github.com/ShisAngMoeBie/airdrop-testnet-toolkit"
+
+# The farming scripts are run as loose scripts (see farming/), not imported
+# as a package. This manifest exists so the dependency set is reproducible:
+#   pip install -e .   (from the repo root, inside your own venv)
+# Keys are read at runtime from local files that are never part of this repo.

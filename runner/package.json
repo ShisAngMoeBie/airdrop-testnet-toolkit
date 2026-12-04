@@ -1,0 +1,29 @@
+{
+  "name": "ghostbird-dapp-runner",
+  "version": "0.6.1",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node test.mjs && node test2.mjs && node test3.mjs && node test4.mjs && node test5.mjs && node test6.mjs && node test7.mjs",
+    "newkey": "node newkey.mjs",
+    "vault": "node vault.mjs",
+    "run": "node run.mjs",
+    "browser": "node browser.mjs"
+  },
+  "dependencies": {
+    "ethers": "^6.13.0",
+    "playwright": "^1.48.0",
+    "@solana/web3.js": "1.98.4",
+    "tweetnacl": "^1.0.3",
+    "bs58": "^6.0.0",
+    "@mysten/sui": "1.45.2",
+    "@ton/ton": "16.3.0",
+    "@ton/core": "0.63.1",
+    "@ton/crypto": "3.3.0"
+  },
+  "devDependencies": {
+    "jsdom": "^25.0.0",
+    "@near-js/transactions": "2.5.1",
+    "@near-js/crypto": "2.5.1"
+  }
+}

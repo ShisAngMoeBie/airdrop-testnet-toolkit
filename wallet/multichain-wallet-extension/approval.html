@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="styles.css">
+<title>Approve request — dwif.muse Wallet</title>
+</head>
+<body>
+<header>
+  <h1>Approve request?</h1>
+  <p>dwif.muse Wallet &mdash; testnet-first, mainnet opt-in</p>
+</header>
+<main>
+  <div id="mainnet-banner" class="warn mainnet" hidden><b>MAINNET &mdash; REAL VALUE.</b> This request is on a mainnet chain. Approving it can spend real funds. Check the chain, amount, gas, recipient and exact message before approving. If you did not choose mainnet for this task, reject it.</div>
+  <section>
+    <h2>Request</h2>
+    <div id="summary" class="muted">Loading request&hellip;</div>
+    <pre id="detail" class="detail"></pre>
+  </section>
+  <p class="warn">Check the site, the address, the chain and the exact message / transaction before approving. Testnet is the default — a mainnet request is only valid if you chose mainnet for this task.</p>
+  <button id="approve-btn">Approve</button>
+  <button id="reject-btn" class="danger">Reject</button>
+  <p class="muted">This window closes after you choose. Closing it with the X counts as Reject. Nothing is signed until you approve.</p>
+  <p class="credit">dwif.muse Wallet v0.3.6 &mdash; built by dwif.muse</p>
+</main>
+<script src="approval.js"></script>
+</body>
+</html>

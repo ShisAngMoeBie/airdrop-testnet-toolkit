@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dwif.muse dApp Runner — Testnet-first</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 640px; margin: 32px auto; padding: 0 16px; background: #111827; color: #f9fafb; }
+  h1 { color: #5eead4; } .warn { background: #451a03; border: 1px solid #f59e0b; color: #fde68a; padding: 10px; border-radius: 8px; }
+  button { padding: 10px 14px; margin: 6px 6px 6px 0; border: 0; border-radius: 8px; background: #14b8a6; color: #042f2e; font-weight: 700; cursor: pointer; }
+  button:disabled { opacity: .5; cursor: not-allowed; }
+  .card { background: #1f2937; padding: 12px; border-radius: 8px; margin: 12px 0; word-break: break-all; font-size: 13px; }
+  .ok { color: #4ade80; } .bad { color: #f87171; } code { font-size: 12px; }
+  label { display: block; margin: 8px 0; }
+</style>
+</head>
+<body>
+<h1>dwif.muse dApp Runner</h1>
+<p class="warn"><b>TESTNET-FIRST.</b> This page talks to the dwif.muse Wallet extension via <code>window.ethereum</code>. Sepolia is the default. Mainnet is an explicit opt-in in the extension — if you switch to mainnet, every sign / send shows a MAINNET — REAL VALUE warning and spends real funds. OpenSea no longer supports testnets, so do not test there on testnet — use this runner and other Sepolia / testnet dApps.</p>
+
+<div class="card" id="status">Extension provider: checking…</div>
+
+<button id="connect-btn">1. Connect wallet</button>
+<button id="balance-btn">2. Read balance</button>
+<button id="sign-btn">3. Sign test message</button>
+<button id="verify-btn" disabled>4. Verify signature locally</button>
+
+<div class="card" id="output">Results will appear here.</div>
+
+<h2>Checklist</h2>
+<ul id="checklist">
+  <li data-check="provider">Provider detected (<code>window.ethereum.isDwifWallet</code>)</li>
+  <li data-check="connected">Connected, address shown</li>
+  <li data-check="testnet">Chain is Sepolia testnet by default (or a mainnet you explicitly chose)</li>
+  <li data-check="balance">Balance read via RPC</li>
+  <li data-check="signed">Test message signed (personal_sign, after approval)</li>
+  <li data-check="verified">Signature verified locally against the address</li>
+</ul>
+
+<h2>Send test (gated)</h2>
+<label><input type="checkbox" id="send-gate"> I understand this sends a real testnet transaction (0 ETH, to my own address) and the extension will ask me to approve it. It needs Sepolia test ETH in the wallet.</label>
+<button id="send-btn" disabled>Send 0 ETH to self on Sepolia</button>
+<p id="send-result"></p>
+
+<p><a href="../README.md" style="color:#5eead4">How to load the extension (README)</a></p>
+<p style="color:#6b7280;font-size:11px">dwif.muse Wallet v0.3.6 · built with 🤍 by multi-ai-agent · 🐉 dra69on · 👾 aoxy · 🦋 agnarez · ❤️‍🔥 0xindy · 🐇 0xfinu · 🔬 zync · 🦞 claude.ai research © 2026</p>
+
+<script src="../vendor/ethers.umd.min.js"></script>
+<script src="runner.js"></script>
+</body>
+</html>

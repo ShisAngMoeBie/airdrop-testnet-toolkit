@@ -1,0 +1,68 @@
+{
+  "action": {
+    "default_icon": {
+      "128": "icons/icon128.png",
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png"
+    },
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "js": [
+        "inject.js"
+      ],
+      "matches": [
+        "https://*/*",
+        "http://*/*"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "js": [
+        "content.js"
+      ],
+      "matches": [
+        "https://*/*",
+        "http://*/*"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "description": "Testnet-first multichain wallet for dwif: EVM connect + signing for dApps, with per-request approval. Mainnet is an explicit opt-in with a real-value warning on every approval. Built by multi-ai-agent.",
+  "host_permissions": [
+    "https://ethereum-sepolia-rpc.publicnode.com/*",
+    "https://sepolia.base.org/*",
+    "https://sepolia-rollup.arbitrum.io/*",
+    "https://sepolia.optimism.io/*",
+    "https://rpc-amoy.polygon.technology/*",
+    "https://data-seed-prebsc-1-s1.bnbchain.org/*",
+    "https://rpc.testnet.arc.io/*",
+    "https://rpc.testnet.chain.robinhood.com/*",
+    "https://ethereum-rpc.publicnode.com/*",
+    "https://mainnet.base.org/*",
+    "https://arb1.arbitrum.io/*",
+    "https://mainnet.optimism.io/*",
+    "https://polygon-bor-rpc.publicnode.com/*",
+    "https://bsc-dataseed.bnbchain.org/*",
+    "https://rpc.mainnet.arc.io/*",
+    "https://rpc.mainnet.chain.robinhood.com/*"
+  ],
+  "icons": {
+    "128": "icons/icon128.png",
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png"
+  },
+  "manifest_version": 3,
+  "name": "dwif.muse Wallet",
+  "permissions": [
+    "storage",
+    "alarms"
+  ],
+  "version": "0.3.6",
+  "minimum_chrome_version": "111"
+}

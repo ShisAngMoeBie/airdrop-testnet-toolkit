@@ -1,0 +1,25 @@
+{
+  "chains": {
+    "giwa": {
+      "last_block": 43055967
+    },
+    "arc": {
+      "last_block": 75593971
+    },
+    "litvm": {
+      "last_block": 77830526
+    },
+    "sepolia": {
+      "last_block": 12270529
+    },
+    "hoodi": {
+      "last_block": 4146703
+    }
+  },
+  "processed": [
+    "0x09999cc2c6b9e267d3158e8430288fccd6b7b357fce057ddcbf547547a67dff7",
+    "0x1120940821462781badc6729da6da3c53f5671334afe42f097334345951bfc68",
+    "0xe649981aeb29d39cfb88ecf88ad981750a5234d0acdde285bfcab757bf4eab20",
+    "0xff4ff05644c71063730ed0a2bb5b2b2917d0dc795443e106caf863e83d08b8ee"
+  ]
+}

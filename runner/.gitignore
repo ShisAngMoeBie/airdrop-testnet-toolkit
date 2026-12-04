@@ -1,0 +1,5 @@
+node_modules/
+ghostbird-profile/
+ghostbird.vault.json
+*.vault.json
+extensions/

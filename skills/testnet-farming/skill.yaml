@@ -1,0 +1,5 @@
+name: "testnet_farming"
+title: "Testnet Airdrop Farming"
+description: "Run zero-cost testnet airdrop farming end to end: faucet claims, contract-call tasks, daily streaks, and complete-detail reports. Use for any testnet farming, faucet, quest, or airdrop task."
+category: "Work and knowledge"
+include_in_prompt: true

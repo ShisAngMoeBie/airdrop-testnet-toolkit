@@ -1,0 +1,198 @@
+PART 2: FAUCET DIRECTORY
+--------------------------------------------------------------------------------
+
+================================================================================
+1. MULTI-CHAIN AGGREGATORS & HUBS
+================================================================================
+Directories & Trackers:
+- https://faucetlink.to
+- https://blockchair.com/awesome/faucets
+- https://thirdweb.com/chainlist/testnets
+- https://learnweb3.io/faucets
+- https://superchain.tools
+- https://airdropalert.com/testnet-airdrops/ (live testnet tracker)
+- https://airdrops.io/testnet/ (live testnet tracker)
+- [NEW] https://www.ethereum-ecosystem.com/faucets
+
+Provider Faucets:
+- https://faucets.chain.link (60+ networks)
+- https://faucet.circle.com (testnet USDC, EURC & cirBTC)
+- https://faucet.quicknode.com (22+ networks, with per-chain pages)
+- [CHK] https://www.alchemy.com/faucets (24h cooldown; low testnet balance
+  required. Rules: https://www.alchemy.com/docs/faucets ; may require
+  Ethereum mainnet activity)
+- https://getblock.io/faucet
+- https://chainstack.com/faucets
+- https://faucet.triangleplatform.com
+- https://portal.cdp.coinbase.com/products/faucet (Base Sepolia, Solana & more)
+- https://cloud.google.com/application/web3/u/0/faucet
+- https://ethglobal.com/faucet
+- https://faucet.trade (multi-chain, no mainnet balance needed)
+- https://web3.bitget.com (Bitget Wallet Faucet Center)
+- [WARN] https://faucet.paradigm.xyz (Paradigm MultiFaucet; availability unknown)
+- [NEW] https://www.infura.io/faucet (Infura / MetaMask)
+- [NEW] https://stakely.io/en/faucet (Stakely testnet faucets)
+- [NEW] https://tatum.io/faucets
+
+================================================================================
+2. EVM TESTNETS (ETH, L2s & SIDECHAINS)
+================================================================================
+Ethereum (Sepolia / Hoodi):
+- https://ethereum.org/developers/docs/networks/#sepolia
+- https://sepolia-faucet.pk910.de (PoW browser mining)
+- https://hoodi-faucet.pk910.de (Hoodi PoW)
+- https://infura.io/faucet/sepolia
+- https://faucet.metana.io (Sepolia ETH)
+- [NEW] https://www.alchemy.com/faucets/ethereum-sepolia
+- [NEW] https://faucet.quicknode.com/ethereum/sepolia
+- [CHK] Holesky was shut down in 2025. Use Sepolia (apps) or Hoodi (validators).
+
+Major Layer 2s:
+- [CHK] https://docs.base.org/chain/network-faucets (Base faucet list)
+- https://docs.base.org/get-started/get-funds (Base, older link)
+- [CHK] https://alchemy.com/faucets/base-sepolia (0.1 ETH per day)
+- https://console.optimism.io/faucet (Optimism / Superchain)
+- https://portal.zksync.io/faucet (zkSync)
+- [NEW] https://faucet.quicknode.com/arbitrum/sepolia
+- [NEW] https://faucet.linea.build
+- [NEW] https://docs.scroll.io/en/user-guide/faucet/
+- [NEW] https://faucet.sepolia.mantle.xyz
+- [NEW] https://faucet.berachain.com
+
+Polygon Amoy:
+- [CHK] https://docs.polygon.technology/tools/gas/matic-faucet
+  (docs page: the official Polygon faucet is gone; use third parties below)
+- [CHK] https://www.alchemy.com/faucets/polygon-amoy
+- [CHK] https://faucet.quicknode.com/polygon/amoy
+- [CHK] https://getblock.io/faucet/matic-amoy/
+- [CHK] https://faucet.stakepool.dev.br/
+
+Other L1s & Sidechains:
+- https://faucet.bnbchain.org (BNB Chain)
+- https://faucet.avax.network (Avalanche)
+- [NEW] https://faucet.celo.org
+- [NEW] https://gnosisfaucet.com (Gnosis Chiado)
+- [NEW] https://testnet.soniclabs.com/account (Sonic)
+
+Newer & Niche Chains:
+- https://faucet.testnet.chain.robinhood.com (Robinhood Chain)
+- https://faucet.testnet.dogeos.com (DogeOS)
+- https://faucet.testnet.liteforge.zeeve.net (LiteForge)
+- https://faucet.zalalena.com (Zalalena)
+- https://tools.gizmolab.io/faucet (GizmoLab)
+
+================================================================================
+3. TRENDING AIRDROP & NEW ECOSYSTEM TESTNETS
+================================================================================
+FLOP (Testnet and Devnet are separate networks; check which one you are on)
+- [CHK] TESTNET: https://faucet.flop.network
+  Live since late Nov 2026. Needs a signed claim from an sr25519 wallet.
+  Dec 2-3 announcement: separate pools for new and returning wallets and a
+  higher daily limit, rolling out gradually; exact limits not published.
+  Users report queues and failed claims.
+- [CHK] DEVNET: https://faucet.devnet.flop.network
+  For development only. Devnet FLOP has no value and earns no airdrop weight.
+- [NEW] https://docs.flop.network/networks/testnet (testnet docs)
+- https://airdrops.io/flop-labs (third-party task guide)
+
+Other active testnets:
+- [CHK] https://docs.tempo.xyz/docs/quickstart/faucet
+  Tempo testnet (Moderato, Chain ID 42431). Sends 1M each of pathUSD,
+  AlphaUSD, BetaUSD and ThetaUSD.
+- [CHK] https://testnet.megaeth.com
+  MegaETH. Per official docs: 1 testnet ETH, 100 USDM and 1,000 MEGA per 24h,
+  tracked by IP. Docs: https://docs.megaeth.com/faucet
+- [CHK] https://www.alchemy.com/faucets/monad-testnet (Monad, 1 MON per 24h)
+- [CHK] https://faucet.quicknode.com/monad (Monad Testnet, Chain ID 10143)
+- [WARN] https://faucet.dachain.tech (DAC Quantum Chain, Chain ID 21894)
+  Limits conflict: your notes say 1 tDACC per 7 days; third-party guides say
+  1 DACC per 8 hours; DAC docs mention up to 10 requests per 24h per IP.
+  Trust what the faucet page shows.
+- [WARN] Ghostdrive $DRIVE (Base Sepolia): claim 369 tDRIVE daily from the
+  "First steps" card. Guide: https://airdropalert.com/airdrops/ghostdrive-testnet/
+  Confirm the official site before connecting a wallet.
+
+Non-EVM, Privacy & AI Testnets:
+- https://faucet.sui.io (Sui)
+- https://faucet.blockbolt.io (Sui)
+- https://aptos.dev/network/faucet (Aptos)
+- https://faucet.arc.network (Arc)
+- https://app.nexus.xyz (Nexus)
+- https://faucet.testnet.miden.io (Miden)
+- https://faucet.seismic.systems (Seismic, privacy)
+- https://faucet.fhenix.zone (Fhenix, FHE)
+- https://faucet.inco.org (Inco, privacy)
+- https://faucet.ritual.net (Ritual, AI)
+- https://faucet.neuraprotocol.io (Neura, AI)
+- https://faucet.kiichain.io (KiiChain)
+- https://testnets.relay.link/bridge/sepolia (cross-testnet ETH bridge)
+
+[WARN] Unverified candidates (find the exact faucet URL in official docs):
+- Titan Exchange ("Claim Testnet Tokens" step)
+- QMS Network ("Claim Test QMS" step)
+- Elyon Chain ("Claim Test ELN" step)
+- Ammora
+- Flipper
+- Push Chain
+- Asentum
+- Orbinum
+
+================================================================================
+4. OTHER NON-EVM CHAINS
+================================================================================
+- [NEW] https://docs.cardano.org/cardano-testnets/tools/faucet (Cardano)
+- [NEW] https://faucet.altnet.rippletest.net (XRP Ledger)
+- [NEW] https://lab.stellar.org (Stellar, via Friendbot)
+- [NEW] https://near-faucet.io (NEAR)
+- [NEW] https://nileex.io/join/getJoinPage (TRON Nile)
+- [WARN] https://faucet.testnet.injective.network (Injective; verify URL)
+- [WARN] Telegram bot @testgiver_ton_bot (TON; check the handle carefully)
+
+================================================================================
+5. SOLANA (DEVNET / TESTNET)
+================================================================================
+- https://faucet.solana.com (request limits apply)
+- https://faucet.quicknode.com/solana
+- https://solfaucet.com
+- https://portal.cdp.coinbase.com/products/faucet
+
+================================================================================
+6. BITCOIN (TESTNET4, SIGNET & LEGACY)
+================================================================================
+Testnet4 (use this for new work):
+- [CHK] https://mempool.space/testnet4/faucet (may require GitHub login)
+- [CHK] https://faucet.testnet4.dev
+- [CHK] https://coinfaucet.eu/en/btc-testnet (reported to serve testnet4 now;
+  confirm the network shown on the page)
+
+Signet (most stable for automated tests):
+- [CHK] https://signetfaucet.com
+- [NEW] https://bitcoinsignetfaucet.com (backup)
+- [NEW] https://faucet.mutinynet.com (Mutinynet, a separate custom signet)
+
+[WARN] Testnet3 (deprecated; legacy testing only):
+- https://bitcoinfaucet.uo1.net
+- https://tbtc.bitaps.com
+
+================================================================================
+7. FREE MAINNET GAS & MICRO-PAYOUTS
+================================================================================
+[WARN] Real value but tiny payouts; usually ad-heavy and task-based. Never
+deposit funds to "unlock" a withdrawal.
+- https://stakely.io/faucet
+- https://cointiply.com
+- https://faucetcrypto.com
+- https://firefaucet.win
+- https://faucetpay.io
+- https://freebitcoins.com/faucet (Bitcoin micro-faucet)
+
+================================================================================
+8. QUICK START (suggested order)
+================================================================================
+1. Create a fresh burner wallet and back it up offline.
+2. EVM gas: Alchemy, QuickNode or Google Cloud; use PoW faucets if refused.
+3. Bitcoin: signet or testnet4.
+4. Solana: faucet.solana.com.
+5. New ecosystems: Tempo, MegaETH, Monad, then FLOP Testnet.
+
+--------------------------------------------------------------------------------

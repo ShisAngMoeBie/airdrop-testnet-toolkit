@@ -1,0 +1,32 @@
+* { box-sizing: border-box; }
+body { width: 380px; margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #111827; color: #f9fafb; font-size: 13px; }
+header { padding: 12px 14px; background: #0f766e; }
+header h1 { margin: 0; font-size: 16px; }
+header p { margin: 2px 0 0; font-size: 11px; color: #ccfbf1; }
+main { padding: 12px 14px 16px; }
+.warn { background: #451a03; border: 1px solid #f59e0b; color: #fde68a; padding: 8px; border-radius: 8px; margin: 0 0 10px; }
+.warn.mainnet { background: #7f1d1d; border: 2px solid #ef4444; color: #fee2e2; font-weight: 700; }
+section { margin-bottom: 14px; }
+h2 { font-size: 13px; margin: 0 0 6px; color: #5eead4; }
+label { display: block; margin: 6px 0 2px; color: #d1d5db; }
+input, select, textarea { width: 100%; padding: 7px; border-radius: 6px; border: 1px solid #374151; background: #1f2937; color: #f9fafb; font-size: 12px; }
+button { width: 100%; padding: 8px; margin-top: 8px; border: 0; border-radius: 8px; background: #14b8a6; color: #042f2e; font-weight: 700; cursor: pointer; }
+button.secondary { background: #374151; color: #f9fafb; }
+button.danger { background: #991b1b; color: #fee2e2; }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+.addr { font-family: monospace; font-size: 11px; word-break: break-all; background: #1f2937; padding: 6px; border-radius: 6px; margin: 3px 0; }
+.addr b { color: #5eead4; }
+.row { display: flex; justify-content: space-between; gap: 8px; }
+.row button { flex: 1; }
+/* v0.3.6: the "Use this index" button used to wrap over three lines in its row.
+   It now sizes to its label and never wraps; the input takes the remaining space. */
+#account-go { white-space: nowrap; flex: 0 0 auto; }
+#account-index { flex: 1 1 auto; min-width: 0; }
+.log { font-family: monospace; font-size: 11px; background: #1f2937; padding: 6px; border-radius: 6px; max-height: 120px; overflow: auto; white-space: pre-wrap; }
+.muted { color: #9ca3af; font-size: 11px; }
+.ok { color: #4ade80; } .bad { color: #f87171; }
+pre.detail { white-space: pre-wrap; word-break: break-all; background: #1f2937; padding: 8px; border-radius: 6px; max-height: 220px; overflow: auto; font-size: 11px; }
+.credit { color: #6b7280; font-size: 10px; text-align: center; margin: 10px 0 0; line-height: 1.4; }
+.site-row { display: flex; align-items: center; gap: 6px; margin: 3px 0; }
+.site-row span { flex: 1; font-family: monospace; font-size: 11px; word-break: break-all; }
+.site-row button { width: auto; margin: 0; padding: 4px 8px; font-size: 11px; }
