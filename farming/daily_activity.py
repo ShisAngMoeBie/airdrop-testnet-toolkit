@@ -38,6 +38,26 @@ def rpc(url, method, params, retries=4):
             time.sleep(3 * (i + 1))
     raise last
 
+def send_with_nonce_retry(url, acct, tx, attempts=3):
+    """Send tx, refetching the pending nonce on nonce errors. Parallel jobs
+    sharing this wallet (spam cycles, other crons) can race the nonce and
+    cause 'nonce too low'; a fresh pending nonce + resend fixes it."""
+    last = None
+    for i in range(attempts):
+        tx["nonce"] = int(rpc(url, "eth_getTransactionCount", [acct.address, "pending"]), 16)
+        signed = acct.sign_transaction(tx)
+        raw = signed.raw_transaction.hex()
+        if not raw.startswith("0x"):
+            raw = "0x" + raw
+        try:
+            return rpc(url, "eth_sendRawTransaction", [raw])
+        except Exception as e:
+            last = e
+            if "nonce" not in str(e).lower() or i == attempts - 1:
+                raise
+            time.sleep(5 * (i + 1))
+    raise last
+
 def main():
     from eth_account import Account
     from eth_utils import to_checksum_address
@@ -57,7 +77,6 @@ def main():
             if bal == 0:
                 results[name] = "skipped (no gas balance)"
                 continue
-            nonce = int(rpc(url, "eth_getTransactionCount", [acct.address, "pending"]), 16)
             data = "0xa9059cbb" + SECOND.lower().replace("0x", "").rjust(64, "0") + f"{10**18:064x}"
             gas = int(rpc(url, "eth_estimateGas", [{"from": acct.address, "to": token, "data": data}]), 16)
             block = rpc(url, "eth_getBlockByNumber", ["latest", False])
@@ -67,14 +86,10 @@ def main():
             except Exception:
                 prio = 10**8
             prio = max(prio, 10**8)
-            tx = {"type": 2, "chainId": cid, "nonce": nonce, "to": to_checksum_address(token),
+            tx = {"type": 2, "chainId": cid, "nonce": 0, "to": to_checksum_address(token),
                   "value": 0, "data": data, "gas": int(gas * 1.3),
                   "maxFeePerGas": max(base * 2 + prio, 10**9), "maxPriorityFeePerGas": prio}
-            signed = acct.sign_transaction(tx)
-            raw = signed.raw_transaction.hex()
-            if not raw.startswith("0x"):
-                raw = "0x" + raw
-            h = rpc(url, "eth_sendRawTransaction", [raw])
+            h = send_with_nonce_retry(url, acct, tx)
             ok = None
             for _ in range(20):
                 time.sleep(4)
@@ -111,7 +126,6 @@ def claim_gvt(acct):
         print("giwa gvt: cooldown (skip)")
         return
     try:
-        nonce = int(rpc(url, "eth_getTransactionCount", [acct.address, "pending"]), 16)
         gas = int(rpc(url, "eth_estimateGas", [{"from": acct.address, "to": GVT, "data": sel}]), 16)
         block = rpc(url, "eth_getBlockByNumber", ["latest", False])
         base = int(block.get("baseFeePerGas", "0x0"), 16)
@@ -120,14 +134,10 @@ def claim_gvt(acct):
         except Exception:
             prio = 10**8
         prio = max(prio, 10**8)
-        tx = {"type": 2, "chainId": cid, "nonce": nonce, "to": to_checksum_address(GVT),
+        tx = {"type": 2, "chainId": cid, "nonce": 0, "to": to_checksum_address(GVT),
               "value": 0, "data": sel, "gas": int(gas * 1.3),
               "maxFeePerGas": max(base * 2 + prio, 10**9), "maxPriorityFeePerGas": prio}
-        signed = acct.sign_transaction(tx)
-        raw = signed.raw_transaction.hex()
-        if not raw.startswith("0x"):
-            raw = "0x" + raw
-        h = rpc(url, "eth_sendRawTransaction", [raw])
+        h = send_with_nonce_retry(url, acct, tx)
         print(f"giwa gvt: claimed {h}")
     except Exception as e:
         print(f"giwa gvt: ERROR {str(e)[:150]}")
@@ -143,7 +153,6 @@ def claim_token(acct, token, fn_sig, label):
         print(f"giwa {label}: cooldown (skip)")
         return
     try:
-        nonce = int(rpc(url, "eth_getTransactionCount", [acct.address, "pending"]), 16)
         gas = int(rpc(url, "eth_estimateGas", [{"from": acct.address, "to": token, "data": sel}]), 16)
         block = rpc(url, "eth_getBlockByNumber", ["latest", False])
         base = int(block.get("baseFeePerGas", "0x0"), 16)
@@ -152,14 +161,10 @@ def claim_token(acct, token, fn_sig, label):
         except Exception:
             prio = 10**8
         prio = max(prio, 10**8)
-        tx = {"type": 2, "chainId": cid, "nonce": nonce, "to": to_checksum_address(token),
+        tx = {"type": 2, "chainId": cid, "nonce": 0, "to": to_checksum_address(token),
               "value": 0, "data": sel, "gas": int(gas * 1.3),
               "maxFeePerGas": max(base * 2 + prio, 10**9), "maxPriorityFeePerGas": prio}
-        signed = acct.sign_transaction(tx)
-        raw = signed.raw_transaction.hex()
-        if not raw.startswith("0x"):
-            raw = "0x" + raw
-        h = rpc(url, "eth_sendRawTransaction", [raw])
+        h = send_with_nonce_retry(url, acct, tx)
         print(f"giwa {label}: claimed {h}")
     except Exception as e:
         print(f"giwa {label}: ERROR {str(e)[:150]}")

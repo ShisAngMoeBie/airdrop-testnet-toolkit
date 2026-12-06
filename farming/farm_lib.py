@@ -59,6 +59,20 @@ def http_get_json(url, retries=6):
             time.sleep(3 * (i + 1))
     raise last
 
+def verify_chain_id(rpc_url, expected):
+    """Verify the RPC actually serves `expected` chain id (eth_chainId).
+
+    Pattern cherry-picked 2026-12-05 from setyamickala/airdrop-agent
+    (aa/chains.py, MIT) — see ~/workspace/airdrop-agent-audit/AUDIT.md.
+    Raises RuntimeError on mismatch so a hijacked/wrong RPC can never
+    send on the wrong chain. Returns the verified chain id.
+    """
+    got = int(rpc(rpc_url, "eth_chainId", []), 16)
+    if got != int(expected):
+        raise RuntimeError(
+            f"RPC chain-id mismatch: {rpc_url} reports chain {got}, expected {expected}")
+    return got
+
 def enc_addr(a): return a.lower().replace("0x", "").rjust(64, "0")
 def enc_uint(n): return f"{n:064x}"
 def enc_bytes32(h): return h.lower().replace("0x", "").rjust(64, "0")
@@ -85,6 +99,7 @@ class Chain:
         self.cfg = CHAINS[name]
         self.acct = acct
         self.url = self.cfg["rpc"]
+        verify_chain_id(self.url, self.cfg["chain_id"])
         self.nonce = int(rpc(self.url, "eth_getTransactionCount", [acct.address, "pending"]), 16)
 
     def call(self, to, data, value=0, from_addr=None):
@@ -98,6 +113,13 @@ class Chain:
         from eth_utils import to_checksum_address
         if to:
             to = to_checksum_address(to)
+        # refresh nonce: other processes may have sent txs since init;
+        # GIWA's "pending" can lag, so take the max of pending/latest
+        self.nonce = max(
+            self.nonce,
+            int(rpc(self.url, "eth_getTransactionCount", [self.acct.address, "pending"]), 16),
+            int(rpc(self.url, "eth_getTransactionCount", [self.acct.address, "latest"]), 16),
+        )
         if gas is None:
             gas = int(rpc(self.url, "eth_estimateGas",
                           [{"from": self.acct.address, "to": to, "value": hex(value), "data": data}]), 16)

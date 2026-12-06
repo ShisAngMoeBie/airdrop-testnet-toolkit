@@ -9,6 +9,7 @@ Consolidated toolkit for zero-cost testnet airdrop farming: audited wallet, fauc
 | `wallet/` | dwif.muse Wallet v0.3.6 (MV3 browser extension, extracted) + multi-chain derivation & faucet guide + v0.3.6 release notes | **USE** — audited clean (AES-GCM + PBKDF2-600k, approval-gated signing, storage+alarms perms, RPC-only). Cannot reach dApps from this VM (egress proxy blocks standalone Chromium) — use on your own machine |
 | `faucets/` | Faucet directory (from the guide) + working claim scripts (`sui_faucet.py`, `x1_faucet.py`) + our per-chain faucet route notes | **USE** — routes proven in `farming/FARMING-LOG.md` |
 | `scout/` | `nfsw_chain_scout_v2.1.1.mjs` — read-only multi-chain balance scanner, zero deps, no keys | **USE** — cherry-picked, smoke-tested on GIWA/Arc/LitVM |
+| `tools/` | `scam_check.py` — phishing/drainer URL + page-text heuristics (punycode, brand lookalikes, suspicious TLDs, drain phrases; optional RDAP domain-age), stdlib-only | **USE** — cherry-picked 2026-12-05 from setyamickala/airdrop-agent (MIT, audited; see header for attribution + port notes); smoke-tested (benign ok, lookalike/punycode bad) |
 | `farming/` | Our working scripts: daily streak, core suites, SMUSE mini-DEX/factory/bridge, Arkada, Asentum, Florin, spam, relayer + contracts + full public log | **USE** — this is the primary farming route (direct contract calls) |
 | `dapp-bridge/` | `dapp-bridge-multichain.mjs` v3.0.0 — Playwright bridge, Node-side signing, **no approval prompt, auto-clicks Sign** | **PARKED** — testnet seed only, low value cap; see `USAGE-SAFETY.md` |
 | `runner/` | GhostBird dapp runner v0.6.1 (= audited v0.6.2 code) — encrypted vault + browser signers | **PARKED** — defaults to mainnet ANY; only with `--approve --testnet-only`; see `USAGE-SAFETY.md` |
@@ -26,6 +27,8 @@ Consolidated toolkit for zero-cost testnet airdrop farming: audited wallet, fauc
 ## Quick start
 
 - **Check balances anywhere:** `node scout/nfsw_chain_scout_v2.1.1.mjs` (see `scout/EXAMPLES.md` for GIWA/Arc/LitVM commands).
+- **Pre-flight a suspicious link:** `python3 tools/scam_check.py <url> [--deep]` (exit 0 ok / 1 warn / 2 bad; `--deep` adds RDAP domain-age, its only network call). Also live at `~/workspace/tools/scam_check.py`.
+- **Chain-id guard:** `farming/farm_lib.py` now verifies `eth_chainId` against the configured chain id on every `Chain` init (`verify_chain_id`, pattern cherry-picked from airdrop-agent `aa/chains.py`, MIT) — a wrong/hijacked RPC raises before any send.
 - **Daily farming run:** `cd ~/workspace/flop-airdrop && .venv/bin/python daily_activity.py` (the `farming/` copies are snapshots; the live, cron-wired copies stay in `flop-airdrop/`).
 - **Faucets:** see `faucets/FAUCET-NOTES.md` for routes that actually landed, and `faucets/FAUCET-DIRECTORY.txt` for the full directory.
 - **Wallet on your own machine:** load `wallet/multichain-wallet-extension/` as an unpacked MV3 extension; import the testnet seed there (never on a mainnet-savings seed).
