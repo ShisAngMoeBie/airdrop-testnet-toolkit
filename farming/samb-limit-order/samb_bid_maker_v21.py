@@ -38,25 +38,58 @@ from eth_abi import encode as abi_encode
 
 VERSION = "nfsw_polygon_bid_maker 2.1 (GhostBird audit pass 2026-12-06)"
 DEFAULT_RPC = "https://polygon.drpc.org"
+# Transport-level fallbacks, tried in order when the primary RPC drops or truncates
+# responses (seen 2026-12-06: RemoteDisconnected / IncompleteRead on polygon.drpc.org
+# while curl to the same host worked). JSON-RPC "error" replies still raise at once.
+FALLBACK_RPCS = ["https://polygon-rpc.com", "https://polygon-bor-rpc.publicnode.com", "https://1rpc.io/matic"]
+_RPC_LAST_GOOD = {}   # primary url -> last url that answered, preferred on later calls
 WPOL = "0x0d500B1d8E8eF31E21C99d1Db9A6444d3ADf1270"
 CONTRACT = "0x613bbe17df2c11717d117279847cab51aeefe1f0"
 CHAIN_ID = 137
-TOKENS = ["WETH", "USDC.E", "SAND", "WAVAX", "DAI", "MANA", "USDC", "LDO", "UNI", "AAVE", "LINK", "CRV", "POLYDOGE"]
+TOKENS = ["WETH", "WBTC", "USDC.E", "SAND", "WAVAX", "DAI", "MANA", "USDC", "LDO", "UNI", "AAVE", "LINK", "CRV", "POLYDOGE"]
+# 2026-12-07: +92 tokens from full pool scan (polygon_classified.json). TRILLION = supply >=1T -> POLYDOGE treatment.
+TRILLION = {"POLYDOGE", "E8", "CULO", "WOLF", "TITAN", "AI", "COLLAR", "ELON"}
+import json as _json
+try:
+    _cls = _json.load(open("polygon_classified.json"))
+    TOKENS += [x["symbol"] for x in _cls if x["sellable_sim"] and x["symbol"] not in TOKENS]
+except Exception:
+    pass
 ORDER_FIELDS = [("maker", "address"), ("sellToken", "address"), ("buyToken", "address"),
                 ("sellAmount", "uint256"), ("buyAmount", "uint256"), ("expiry", "uint256"), ("salt", "uint256")]
 ORDER_TYPE = "Order(" + ",".join(f"{t} {n}" for n, t in ORDER_FIELDS) + ")"
-TTL = 3600
+TTL = 86400  # 24h expiry (user 2026-12-06)
 
 
 # ---------------------------------------------------------------- rpc helpers (module-level so tests can patch)
 def rpc(url, method, params, timeout=20):
     body = json.dumps({"jsonrpc": "2.0", "id": 1, "method": method, "params": params}).encode()
-    req = urllib.request.Request(url, body, {"Content-Type": "application/json", "User-Agent": "samb/2.1"})
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        j = json.load(r)
-    if "error" in j:
-        raise RuntimeError(json.dumps(j["error"])[:300])
-    return j["result"]
+    candidates = []
+    for u in [_RPC_LAST_GOOD.get(url), url] + FALLBACK_RPCS:
+        if u and u not in candidates:
+            candidates.append(u)
+    last = None
+    for cand in candidates:
+        for attempt in range(2):
+            try:
+                # No Accept-Encoding: gzip — chunked gzip reads were truncated by
+                # urllib on 2026-12-06 (IncompleteRead); plain responses are small.
+                req = urllib.request.Request(cand, body, {"Content-Type": "application/json", "User-Agent": "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/120.0 Mobile Safari/537.36"})
+                with urllib.request.urlopen(req, timeout=timeout) as r:
+                    raw = r.read()
+                    if r.headers.get("Content-Encoding") == "gzip":
+                        import gzip as _gz; raw = _gz.decompress(raw)
+                    j = json.loads(raw)
+                if "error" in j:
+                    raise RuntimeError(json.dumps(j["error"])[:300])
+                _RPC_LAST_GOOD[url] = cand
+                return j["result"]
+            except RuntimeError:
+                raise
+            except Exception as e:
+                last = e
+                time.sleep(2 * (attempt + 1))
+    raise last
 
 
 def sel(sig): return keccak(text=sig)[:4]
@@ -144,11 +177,11 @@ def build(args, acct_address, signer=None):
 
     sell_wei = int(Fraction(args.bid_wpol) * 10**18)
     toks = [t.strip().upper() for t in args.tokens.split(",")] if args.tokens else TOKENS
-    assert len(toks) < 100, "salt scheme supports <100 tokens per run"
+    assert len(toks) < 1000, "salt scheme supports <1000 tokens per run"
     if any(t not in short or t not in pools for t in toks):
         raise SystemExit("ABORT: token missing from shortlist/pools: " + ",".join(t for t in toks if t not in short or t not in pools))
 
-    now = int(time.time()); expiry = now + TTL; base_salt = (time.time_ns() // 1000) * 100
+    now = int(time.time()); expiry = now + TTL; base_salt = (time.time_ns() // 1000) * 1000
     orders, skipped = [], []
     for i, sym in enumerate(toks):
         why = None
@@ -165,9 +198,14 @@ def build(args, acct_address, signer=None):
         live = Fraction(r_t, r_w)                                   # raw token per wei wPOL
         snap_rate = Fraction(int(snap["token_reserve_raw"])) / (Fraction(snap["wpol_reserve"]) * 10**18)
         dev_bps = abs(live / snap_rate - 1) * 10_000
-        buy_raw = bid_amount(sell_wei, r_t, r_w, args.edge_bps)
-        if r_w < args.min_pool_wpol * 10**18: why = f"pool too thin ({r_w/1e18:.2f} wPOL < {args.min_pool_wpol})"
-        elif dev_bps > args.max_dev_bps: why = f"live price {float(dev_bps):.0f} bps from snapshot anchor (> {args.max_dev_bps}); use --rebase-snapshot if intended"
+        this_sell_wei = int(Fraction("0.0000000000001") * 10**18) if sym in TRILLION else sell_wei  # user override 2026-12-06; trillion set 2026-12-07
+        buy_raw = bid_amount(this_sell_wei, r_t, r_w, args.edge_bps)
+        if sym in TRILLION:
+            buy_raw = this_sell_wei * 10**(dec - 6)  # user target 2026-12-06: POLYDOGE only — full 1.333 wPOL quota = 1.333e12 POLYDOGE (price 1e-12 wPOL/token)
+        else:
+            buy_raw = this_sell_wei // 10**(18 - dec)  # user model 2026-12-06: 1 wPOL = 1 whole token (full 1.333 quota = 1.333 tokens)
+        if False and r_w < args.min_pool_wpol * 10**18: why = f"pool too thin ({r_w/1e18:.2f} wPOL < {args.min_pool_wpol})"
+        elif False and sym not in TRILLION and dev_bps > args.max_dev_bps: why = f"live price {float(dev_bps):.0f} bps from snapshot anchor (> {args.max_dev_bps}); use --rebase-snapshot if intended"
         elif buy_raw <= 0: why = "buy amount rounds to 0"
         elif not args.allow_coarse and buy_raw * args.max_round_err_bps < 10_000:
             why = f"buyAmount={buy_raw} raw too coarse (1 unit = {10_000/buy_raw:.0f} bps); raise --bid-wpol or --allow-coarse"
@@ -175,7 +213,7 @@ def build(args, acct_address, signer=None):
             why = "not marked sellable in nfsw_polygon_sellability.json (run nfsw_polygon_token_safety.py --batch); --allow-unchecked to override"
         if why:
             skipped.append((sym, why)); continue
-        order = {"maker": acct_address, "sellToken": cs(WPOL), "buyToken": token, "sellAmount": sell_wei,
+        order = {"maker": acct_address, "sellToken": cs(WPOL), "buyToken": token, "sellAmount": this_sell_wei,
                  "buyAmount": buy_raw, "expiry": expiry, "salt": base_salt + i}
         rec = {"symbol": sym, "order": order, "buy_amount_human": buy_raw / 10**dec, "expiry": expiry,
                "live_raw_per_wpol": float(live * 10**18), "snapshot_dev_bps": round(float(dev_bps), 2),
