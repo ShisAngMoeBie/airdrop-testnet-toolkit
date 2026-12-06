@@ -1,0 +1,411 @@
+[
+ {
+  "inputs": [],
+  "stateMutability": "nonpayable",
+  "type": "constructor"
+ },
+ {
+  "anonymous": false,
+  "inputs": [
+   {
+    "indexed": true,
+    "internalType": "bytes32",
+    "name": "orderHash",
+    "type": "bytes32"
+   },
+   {
+    "indexed": true,
+    "internalType": "address",
+    "name": "maker",
+    "type": "address"
+   }
+  ],
+  "name": "OrderCancelled",
+  "type": "event"
+ },
+ {
+  "anonymous": false,
+  "inputs": [
+   {
+    "indexed": true,
+    "internalType": "bytes32",
+    "name": "orderHash",
+    "type": "bytes32"
+   },
+   {
+    "indexed": true,
+    "internalType": "address",
+    "name": "maker",
+    "type": "address"
+   },
+   {
+    "indexed": true,
+    "internalType": "address",
+    "name": "taker",
+    "type": "address"
+   },
+   {
+    "indexed": false,
+    "internalType": "uint256",
+    "name": "sellFilled",
+    "type": "uint256"
+   },
+   {
+    "indexed": false,
+    "internalType": "uint256",
+    "name": "buyPaid",
+    "type": "uint256"
+   }
+  ],
+  "name": "OrderFilled",
+  "type": "event"
+ },
+ {
+  "inputs": [],
+  "name": "DOMAIN_SEPARATOR",
+  "outputs": [
+   {
+    "internalType": "bytes32",
+    "name": "",
+    "type": "bytes32"
+   }
+  ],
+  "stateMutability": "view",
+  "type": "function"
+ },
+ {
+  "inputs": [],
+  "name": "ORDER_TYPEHASH",
+  "outputs": [
+   {
+    "internalType": "bytes32",
+    "name": "",
+    "type": "bytes32"
+   }
+  ],
+  "stateMutability": "view",
+  "type": "function"
+ },
+ {
+  "inputs": [
+   {
+    "components": [
+     {
+      "internalType": "address",
+      "name": "maker",
+      "type": "address"
+     },
+     {
+      "internalType": "address",
+      "name": "sellToken",
+      "type": "address"
+     },
+     {
+      "internalType": "address",
+      "name": "buyToken",
+      "type": "address"
+     },
+     {
+      "internalType": "uint256",
+      "name": "sellAmount",
+      "type": "uint256"
+     },
+     {
+      "internalType": "uint256",
+      "name": "buyAmount",
+      "type": "uint256"
+     },
+     {
+      "internalType": "uint256",
+      "name": "expiry",
+      "type": "uint256"
+     },
+     {
+      "internalType": "uint256",
+      "name": "salt",
+      "type": "uint256"
+     }
+    ],
+    "internalType": "struct SambLimitOrderV2.Order",
+    "name": "o",
+    "type": "tuple"
+   }
+  ],
+  "name": "cancelOrder",
+  "outputs": [],
+  "stateMutability": "nonpayable",
+  "type": "function"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "bytes32",
+    "name": "",
+    "type": "bytes32"
+   }
+  ],
+  "name": "cancelled",
+  "outputs": [
+   {
+    "internalType": "bool",
+    "name": "",
+    "type": "bool"
+   }
+  ],
+  "stateMutability": "view",
+  "type": "function"
+ },
+ {
+  "inputs": [
+   {
+    "components": [
+     {
+      "internalType": "address",
+      "name": "maker",
+      "type": "address"
+     },
+     {
+      "internalType": "address",
+      "name": "sellToken",
+      "type": "address"
+     },
+     {
+      "internalType": "address",
+      "name": "buyToken",
+      "type": "address"
+     },
+     {
+      "internalType": "uint256",
+      "name": "sellAmount",
+      "type": "uint256"
+     },
+     {
+      "internalType": "uint256",
+      "name": "buyAmount",
+      "type": "uint256"
+     },
+     {
+      "internalType": "uint256",
+      "name": "expiry",
+      "type": "uint256"
+     },
+     {
+      "internalType": "uint256",
+      "name": "salt",
+      "type": "uint256"
+     }
+    ],
+    "internalType": "struct SambLimitOrderV2.Order",
+    "name": "o",
+    "type": "tuple"
+   }
+  ],
+  "name": "digest",
+  "outputs": [
+   {
+    "internalType": "bytes32",
+    "name": "",
+    "type": "bytes32"
+   }
+  ],
+  "stateMutability": "view",
+  "type": "function"
+ },
+ {
+  "inputs": [
+   {
+    "components": [
+     {
+      "internalType": "address",
+      "name": "maker",
+      "type": "address"
+     },
+     {
+      "internalType": "address",
+      "name": "sellToken",
+      "type": "address"
+     },
+     {
+      "internalType": "address",
+      "name": "buyToken",
+      "type": "address"
+     },
+     {
+      "internalType": "uint256",
+      "name": "sellAmount",
+      "type": "uint256"
+     },
+     {
+      "internalType": "uint256",
+      "name": "buyAmount",
+      "type": "uint256"
+     },
+     {
+      "internalType": "uint256",
+      "name": "expiry",
+      "type": "uint256"
+     },
+     {
+      "internalType": "uint256",
+      "name": "salt",
+      "type": "uint256"
+     }
+    ],
+    "internalType": "struct SambLimitOrderV2.Order",
+    "name": "o",
+    "type": "tuple"
+   },
+   {
+    "internalType": "bytes",
+    "name": "sig",
+    "type": "bytes"
+   },
+   {
+    "internalType": "uint256",
+    "name": "fillSell",
+    "type": "uint256"
+   }
+  ],
+  "name": "fillOrder",
+  "outputs": [
+   {
+    "internalType": "uint256",
+    "name": "buyPaid",
+    "type": "uint256"
+   }
+  ],
+  "stateMutability": "nonpayable",
+  "type": "function"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "bytes32",
+    "name": "",
+    "type": "bytes32"
+   }
+  ],
+  "name": "filled",
+  "outputs": [
+   {
+    "internalType": "uint256",
+    "name": "",
+    "type": "uint256"
+   }
+  ],
+  "stateMutability": "view",
+  "type": "function"
+ },
+ {
+  "inputs": [
+   {
+    "components": [
+     {
+      "internalType": "address",
+      "name": "maker",
+      "type": "address"
+     },
+     {
+      "internalType": "address",
+      "name": "sellToken",
+      "type": "address"
+     },
+     {
+      "internalType": "address",
+      "name": "buyToken",
+      "type": "address"
+     },
+     {
+      "internalType": "uint256",
+      "name": "sellAmount",
+      "type": "uint256"
+     },
+     {
+      "internalType": "uint256",
+      "name": "buyAmount",
+      "type": "uint256"
+     },
+     {
+      "internalType": "uint256",
+      "name": "expiry",
+      "type": "uint256"
+     },
+     {
+      "internalType": "uint256",
+      "name": "salt",
+      "type": "uint256"
+     }
+    ],
+    "internalType": "struct SambLimitOrderV2.Order",
+    "name": "o",
+    "type": "tuple"
+   }
+  ],
+  "name": "hashOrder",
+  "outputs": [
+   {
+    "internalType": "bytes32",
+    "name": "",
+    "type": "bytes32"
+   }
+  ],
+  "stateMutability": "pure",
+  "type": "function"
+ },
+ {
+  "inputs": [
+   {
+    "components": [
+     {
+      "internalType": "address",
+      "name": "maker",
+      "type": "address"
+     },
+     {
+      "internalType": "address",
+      "name": "sellToken",
+      "type": "address"
+     },
+     {
+      "internalType": "address",
+      "name": "buyToken",
+      "type": "address"
+     },
+     {
+      "internalType": "uint256",
+      "name": "sellAmount",
+      "type": "uint256"
+     },
+     {
+      "internalType": "uint256",
+      "name": "buyAmount",
+      "type": "uint256"
+     },
+     {
+      "internalType": "uint256",
+      "name": "expiry",
+      "type": "uint256"
+     },
+     {
+      "internalType": "uint256",
+      "name": "salt",
+      "type": "uint256"
+     }
+    ],
+    "internalType": "struct SambLimitOrderV2.Order",
+    "name": "o",
+    "type": "tuple"
+   }
+  ],
+  "name": "remaining",
+  "outputs": [
+   {
+    "internalType": "uint256",
+    "name": "",
+    "type": "uint256"
+   }
+  ],
+  "stateMutability": "view",
+  "type": "function"
+ }
+]
