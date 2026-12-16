@@ -40,3 +40,9 @@ Consolidated toolkit for zero-cost testnet airdrop farming: audited wallet, fauc
 - **Contract-call farming = primary route.** All our landed work (GIWA/Arc/LitVM/Sepolia/Hoodi suites, SMUSE DEX + bridge, Arkada 34/38, Asentum, Florin, Tzero) ran this way.
 - **dapp-bridge / ghostbird = parked** unless run with `--approve --testnet-only` (ghostbird) / testnet seed + low `--max-value` (bridge), and only where a browser flow is genuinely required.
 - **Orbinum = manual-only** (official rules forbid automated quest claims; Google sign-in, not GitHub).
+
+## Join me — referrals & channels
+- 🩵 Muse.ai — invite code 4FYQ09: https://muse.ai
+- Orbinum ORB-LX55UZ: https://app.orbinum.network/community?ref=ORB-LX55UZ
+- Ammora ref 2li1au: https://ammora.org/waitlist?ref=2li1au
+- Website: https://shisangmoebie.github.io · Linktree: https://linktr.ee/ShisAngMoeBie · GitHub: https://github.com/ShisAngMoeBie · X: https://x.com/ShisAngMoeBie · Telegram: https://t.me/aicryptoagents
